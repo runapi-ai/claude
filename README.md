@@ -137,6 +137,7 @@ claude
 
 | Model ID | Notes |
 |---|---|
+| `claude-fable-5-2` | — |
 | `claude-fable-5-1` | — |
 | `claude-fable-5` | Flagship — state-of-the-art coding, reasoning, vision |
 | `claude-sonnet-5-5` | Sonnet 5 successor for everyday coding and agents (1M context) |

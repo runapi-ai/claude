@@ -1,5 +1,14 @@
 # Changelog
 
+## [v0.2.19](https://github.com/runapi-ai/claude/releases/tag/v0.2.19) - 2026-11-30
+
+### Added
+- Document claude-fable-5-2 request limits.
+
+### Changed
+- Remove the claude-fable-5-2 pending integration notes; the model now supports the same protocols as claude-fable-5-1.
+
+
 ## [v0.2.18](https://github.com/runapi-ai/claude/releases/tag/v0.2.18) - 2026-10-15
 
 ### Added
