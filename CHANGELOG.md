@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.2.20](https://github.com/runapi-ai/claude/releases/tag/v0.2.20) - 2026-12-09
+
+### Fixed
+- Update Claude skill model descriptions and clarify that claude-sonnet-5-5 and claude-haiku-5-5 use Anthropic Messages only.
+
+
 ## [v0.2.19](https://github.com/runapi-ai/claude/releases/tag/v0.2.19) - 2026-11-30
 
 ### Added

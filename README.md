@@ -22,9 +22,9 @@
 <br/>
 
 Call the Claude API through RunAPI with the official Anthropic SDK -- point any
-Anthropic client at `https://runapi.ai`, keep your `claude-opus-*`,
-`claude-sonnet-*`, `claude-haiku-*` model strings, and pay through one RunAPI
-balance. This skill teaches Claude Code, Codex, Gemini CLI, Cursor, and 50+
+Anthropic client at `https://runapi.ai`, keep your `claude-fable-*`,
+`claude-opus-*`, `claude-sonnet-*`, `claude-haiku-*` model strings, and pay
+through one RunAPI balance. This skill teaches Claude Code, Codex, Gemini CLI, Cursor, and 50+
 agents how to wire the Anthropic SDK up to the Claude API on RunAPI.
 
 The canonical agent file is `skills/claude/SKILL.md`.
@@ -103,9 +103,11 @@ Get a RunAPI API Key at <https://runapi.ai/api_keys>.
 ## Protocol compatibility
 
 Claude models can also be called from OpenAI-compatible Chat Completions,
-OpenAI-compatible Responses, and Gemini `contents` clients on RunAPI. Use
-those paths when an existing agent runtime already expects that request shape;
-for new Claude-specific code, prefer the Anthropic Messages setup above.
+OpenAI-compatible Responses, and Gemini `contents` clients on RunAPI, except
+`claude-sonnet-5-5` and `claude-haiku-5-5`, which are served through Anthropic
+Messages (`POST /v1/messages`) only. Use those compatibility paths when an
+existing agent runtime already expects that request shape; for new
+Claude-specific code, prefer the Anthropic Messages setup above.
 
 ```bash
 curl -X POST "https://runapi.ai/v1/chat/completions" \
@@ -119,7 +121,7 @@ curl -X POST "https://runapi.ai/v1/chat/completions" \
 
 ```bash
 curl -X POST \
-  "https://runapi.ai/v1beta/models/claude-sonnet-4-6:streamGenerateContent" \
+  "https://runapi.ai/v1beta/models/claude-sonnet-4-6:streamGenerateContent?alt=sse" \
   -H "x-goog-api-key: YOUR_RUNAPI_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"contents":[{"role":"user","parts":[{"text":"Hello, Claude!"}]}]}'
@@ -137,10 +139,10 @@ claude
 
 | Model ID | Notes |
 |---|---|
-| `claude-fable-5-2` | — |
-| `claude-fable-5-1` | — |
+| `claude-fable-5-2` | 1M context; successor to Fable 5.1 |
+| `claude-fable-5-1` | Previous Fable generation with 1M context |
 | `claude-fable-5` | Flagship — state-of-the-art coding, reasoning, vision |
-| `claude-sonnet-5-5` | Sonnet 5 successor for everyday coding and agents (1M context) |
+| `claude-sonnet-5-5` | Sonnet 5 successor for everyday coding and agents (1M context); Anthropic Messages only |
 | `claude-sonnet-5` | Near-Opus coding at Sonnet cost (1M context) |
 | `claude-opus-5` | Latest Opus — frontier reasoning |
 | `claude-opus-4-8` | Strongest general model |
@@ -149,7 +151,7 @@ claude
 | `claude-sonnet-4-6` | Balanced reasoning + speed |
 | `claude-opus-4-5-20251101` | Dated Opus 4.5 snapshot |
 | `claude-sonnet-4-5-20250929` | Dated Sonnet 4.5 snapshot |
-| `claude-haiku-5-5` | Lowest-cost Claude; higher rates above 100K-token prompts (1M context) |
+| `claude-haiku-5-5` | Lowest-cost Claude; higher rates above 100K-token prompts (1M context); Anthropic Messages only |
 | `claude-haiku-4-5-20251001` | Fastest lightweight snapshot |
 | `claude-opus-4-1-20250805` | Dated Opus 4.1 snapshot |
 | `claude-opus-5-5` | Long-running agentic coding and knowledge work |
